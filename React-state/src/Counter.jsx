@@ -3,21 +3,19 @@ export default function Counter() {
 
   
     let [count, setCount] = useState(0); //initilization
-  
+    console.log("component was re-rendered")
 
     let inCount = () => {
-        // setCount(count + 1); 
-        // setCount(count + 1); // ye nhi print hoga 2 , 4 ,6 
+        // state value -> change -> component re-render
+        // setCount((currCount) => {
+        //     return currCount + 1;
+        // });
+        // setCount((currCount) => {
+        //     return currCount + 1;
+        // });
 
-        // use callback
-
-        setCount((currCount) => {
-            return currCount + 1;
-        });
-        setCount((currCount) => {
-            return currCount + 1;
-        });
-
+        // state value constant -> component not re-render 
+        setCount(25); 
     }
     return (
         <div>
