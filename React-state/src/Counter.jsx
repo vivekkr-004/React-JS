@@ -15,3 +15,4 @@ export default function Counter() {
         </div>
     );
 }
+// React Hooks are special functions that let you use React features inside functional components.
