@@ -1,21 +1,20 @@
 import { useState } from "react";
+
+   function inti() {
+        console.log("init was executed");
+        return Math.random();
+    }
+  
 export default function Counter() {
 
-  
-    let [count, setCount] = useState(0); //initilization
+
+    let [count, setCount] = useState(inti); //lazy initilization
     console.log("component was re-rendered")
 
     let inCount = () => {
-        // state value -> change -> component re-render
-        // setCount((currCount) => {
-        //     return currCount + 1;
-        // });
-        // setCount((currCount) => {
-        //     return currCount + 1;
-        // });
-
-        // state value constant -> component not re-render 
-        setCount(25); 
+        setCount((currCount) => {
+            return currCount + 1;
+        });
     }
     return (
         <div>
