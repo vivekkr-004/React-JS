@@ -1,13 +1,15 @@
+import { useState } from "react";
 export default function Counter() {
-    let count = 0; 
+    // let arr = useState(10);
+    // console.log(arr); // it return an array exactlly 2 value.
 
-    function inCount() {
-        count += 1;
+    let [count, setCount] = useState(0);
+
+    let inCount = () => {
+        // count += 1;
+        setCount(count + 1); // re-render/update
         console.log(count);
     }
-    // basically console me count update ho raha hai but , UI/DOM me update nhi ho raha hai.
-    // to solve this problem we use state. basically state store dynamic data and changes over time.
-    // or component state ko re-render karata hai.
     return (
         <div>
             <h3>Count = {count}</h3>
@@ -15,4 +17,6 @@ export default function Counter() {
         </div>
     );
 }
-// React Hooks are special functions that let you use React features inside functional components.
+// UseState : is a react hook that lets you add a state variable to your component.
+// state variable : jese he component me koi changes ho oske re-render karado
+// docs : https://react.dev/learn/state-a-components-memory
