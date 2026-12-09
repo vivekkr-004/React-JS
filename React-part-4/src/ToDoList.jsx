@@ -37,6 +37,20 @@ export default function ToDoList() {
         
 
     };
+
+    // to update value we use = map
+    let upperCaseAll = () => {
+
+      setTodos((todos) => 
+        todos.map((todo) => {
+        return {
+            ...todo,
+            task: todo.task.toUpperCase(),
+        };
+        }) 
+        );
+    
+    }
     return (
         <div>
 
@@ -68,6 +82,8 @@ export default function ToDoList() {
                     ))
                 }
             </ul>
+            <br></br>
+            <button onClick={upperCaseAll}>UpperCase All</button>
         </div>
     );
 }
