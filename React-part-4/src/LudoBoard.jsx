@@ -9,17 +9,29 @@ export default function LudoBoard() {
 
     let [moves , setMoves] = useState({blue:0 , red:0 , yellow:0 , green:0});
 
+    let [arr, setArr] = useState(["no moves"]);
+
     // updating value of blue 
     let updateBlue = () => {
         // moves.blue += 1; 
-        console.log(`moves.blue = ${moves.blue}`);
+        // console.log(`moves.blue = ${moves.blue}`);
         // setMoves(moves); // UI not update
         // setMoves({...moves}) // using spread
 
         // using callback
-        setMoves((prevMoves) => {
-            return {...prevMoves, blue: prevMoves.blue+1};
-        })
+        // setMoves((prevMoves) => {
+        //     return {...prevMoves, blue: prevMoves.blue+1};
+        // })
+
+        // arr.push("blue moves");
+        // setArr(arr);
+        // setArr([...arr, "blue moves"]); 
+
+        // using callback = new value depends on prev. value
+        setArr((prevArr) => {
+           return [...prevArr , "blue moves"];
+        });
+        console.log(arr);
 
     }
 
@@ -35,6 +47,7 @@ export default function LudoBoard() {
     return (
         <div>
             <p>Game Begin !</p>
+            <p>{arr}</p>
             <div className="board">
                 <p>Blue moves = {moves.blue} </p>
                 <button style={{backgroundColor : "blue"}} onClick={updateBlue}>+1</button>
