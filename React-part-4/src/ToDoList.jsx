@@ -15,8 +15,9 @@ export default function ToDoList() {
         // console.log("We have to add new task in todo");
 
         // Spread operator copies existing tasks and adds the new task
-        setTodos([...todos, {task: newTodo , id: uuidv4()}]);
-
+        setTodos((prevTodo) => {
+           return [...prevTodo, {task: newTodo , id: uuidv4()}]
+        });
         // Clear input field after adding task
         setNewTodo("");
     };
@@ -26,6 +27,16 @@ export default function ToDoList() {
         // console.log(event.target.value);
         setNewTodo(event.target.value);
     }
+
+    let deleteTodo = (id) => {
+        // console.log("delete btn working");
+        // console.log(id);
+
+        // to remove ele form array we use filter 
+        setTodos((prevTodos) => todos.filter((prevTodos) => prevTodos.id != id));
+        
+
+    };
     return (
         <div>
 
@@ -46,12 +57,20 @@ export default function ToDoList() {
             <ul>
 
                 {/* map() iterates over todos and renders each task */}
+                {/* to update or replace existing ele from array we use map */}
                 {
                     todos.map((todo) => (
-                        <li key = {todo.id}>{todo.task}</li>
+                        <li key = {todo.id}>
+                            <span>{todo.task}</span>
+                            &nbsp;&nbsp;&nbsp;&nbsp;
+                            <button onClick = {() => deleteTodo(todo.id)}>delete</button>
+                        </li>
                     ))
                 }
             </ul>
         </div>
     );
 }
+
+
+// learn whic fun to avoid and what to prefer : https://react.dev/learn/updating-arrays-in-state
