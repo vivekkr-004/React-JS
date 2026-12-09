@@ -1,10 +1,11 @@
 import './App.css'
 import LudoBoard from './LudoBoard'
+import ToDoList from './Todolist'
 
 function App() {
   return (
     <>
-      <LudoBoard/>
+      <ToDoList/>
     </>
   )
 }
