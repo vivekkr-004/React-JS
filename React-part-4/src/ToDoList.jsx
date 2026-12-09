@@ -41,8 +41,8 @@ export default function ToDoList() {
     // to update value we use = map
     let upperCaseAll = () => {
 
-      setTodos((todos) => 
-        todos.map((todo) => {
+      setTodos((prevTodos) => 
+        prevTodos.map((todo) => {
         return {
             ...todo,
             task: todo.task.toUpperCase(),
@@ -50,6 +50,22 @@ export default function ToDoList() {
         }) 
         );
     
+    }
+
+    let UpperCaseOne = (id) => {
+        setTodos((prevTodos) =>
+            prevTodos.map((todo) => {
+                if(todo.id == id) {
+                    return {
+                        ...todo,
+                        task: todo.task.toUpperCase(),
+                    };
+
+                } else {
+                    return todo;
+                }
+            })
+        );
     }
     return (
         <div>
@@ -78,6 +94,8 @@ export default function ToDoList() {
                             <span>{todo.task}</span>
                             &nbsp;&nbsp;&nbsp;&nbsp;
                             <button onClick = {() => deleteTodo(todo.id)}>delete</button>
+                            &nbsp;&nbsp;&nbsp;
+                            <button onClick={() => UpperCaseOne(todo.id)}>UpperCase one</button>
                         </li>
                     ))
                 }
