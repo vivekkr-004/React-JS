@@ -5,7 +5,7 @@ import { v4 as uuidv4 } from 'uuid';
 export default function ToDoList() {
 
     // State to store all the todo tasks
-    let [todos, setTodos] = useState([{task: "sample task", id: uuidv4()}]);
+    let [todos, setTodos] = useState([{task: "sample task", id: uuidv4(), isDone : false}]);
 
     // State to store the current input value
     let [newTodo, setNewTodo] = useState("");
@@ -16,7 +16,7 @@ export default function ToDoList() {
 
         // Spread operator copies existing tasks and adds the new task
         setTodos((prevTodo) => {
-           return [...prevTodo, {task: newTodo , id: uuidv4()}]
+           return [...prevTodo, {task: newTodo , id: uuidv4(), isDone : false}]
         });
         // Clear input field after adding task
         setNewTodo("");
@@ -39,26 +39,26 @@ export default function ToDoList() {
     };
 
     // to update value we use = map
-    let upperCaseAll = () => {
+    let markAllDone = () => {
 
       setTodos((prevTodos) => 
         prevTodos.map((todo) => {
         return {
             ...todo,
-            task: todo.task.toUpperCase(),
+           isDone: true,
         };
         }) 
         );
     
     }
 
-    let UpperCaseOne = (id) => {
+    let markAsDone = (id) => {
         setTodos((prevTodos) =>
             prevTodos.map((todo) => {
                 if(todo.id == id) {
                     return {
                         ...todo,
-                        task: todo.task.toUpperCase(),
+                        isDone : true
                     };
 
                 } else {
@@ -91,17 +91,17 @@ export default function ToDoList() {
                 {
                     todos.map((todo) => (
                         <li key = {todo.id}>
-                            <span>{todo.task}</span>
+                            <span style={todo.isDone ? {textDecorationLine : "Line-through"} : {} }>{todo.task}</span>
                             &nbsp;&nbsp;&nbsp;&nbsp;
                             <button onClick = {() => deleteTodo(todo.id)}>delete</button>
                             &nbsp;&nbsp;&nbsp;
-                            <button onClick={() => UpperCaseOne(todo.id)}>UpperCase one</button>
+                            <button onClick={() => markAsDone(todo.id)}>Mark As Done</button>
                         </li>
                     ))
                 }
             </ul>
             <br></br>
-            <button onClick={upperCaseAll}>UpperCase All</button>
+            <button onClick={markAllDone}>Mark all as done</button>
         </div>
     );
 }
